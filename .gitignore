@@ -1,0 +1,21 @@
+# cimetek-site — só código e recursos públicos do site
+# Nunca: dados de clientes, faturas, folhas de cálculo, arquivos, credenciais
+*.xlsx
+*.xls
+*.csv
+*.pdf
+*.zip
+*.rar
+*.7z
+.env
+.env.*
+*.key
+*.pem
+credentials*.json
+secrets*
+*.log
+.DS_Store
+Thumbs.db
+desktop.ini
+node_modules/
+.netlify/
