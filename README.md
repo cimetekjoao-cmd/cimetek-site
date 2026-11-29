@@ -14,5 +14,5 @@ Site estático de pedido de orçamento da CIMETEK, publicado na Netlify (projeto
 - Este repositório só guarda código e recursos públicos. **Sem** dados de clientes, faturas, folhas de cálculo, ZIPs ou credenciais (ver `.gitignore`).
 - Ao mudar o `catalogo.js`, atualizar o parâmetro de versão em `index.html` (`catalogo.js?v=AAAAMMDD`).
 
-## Falta
-- `_headers` (4 regras de cabeçalhos da Netlify): só existe no ZIP original `cimetek-site-completo.zip`. **Tem de ser acrescentado antes de ligar este repositório à Netlify**, senão essas regras perdem-se.
+## Cabeçalhos (`_headers`)
+Reconstruídos a 29/11/2026 a partir das respostas do site publicado: catálogo em cache 1 ano (`immutable`), imagens e ícones 1 semana. Se aparecer o `cimetek-site-completo.zip` original, comparar com o `_headers` de lá.
