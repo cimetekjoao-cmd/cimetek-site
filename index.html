@@ -650,7 +650,7 @@ function renderGroup(key,arr){const [s,t]=key.split('\u0000');const lim=show[key
  const o=arr.filter(i=>i.oc==='O'),c=arr.filter(i=>i.oc==='C');let h=`<h3 class="grp">${esc(t===s?t:t)} <span>${arr.length} artigo${arr.length>1?'s':''}</span></h3>`;
  if(o.length&&c.length){h+=`<div class="pair"><div><p>Original</p><div class="grid">${o.slice(0,lim).map(card).join('')}</div></div><div><p>Compatível</p><div class="grid">${c.slice(0,lim).map(card).join('')}</div></div></div>`}
  else h+=`<div class="grid">${arr.slice(0,lim).map(card).join('')}</div>`;
- const pairMode=o.length&&c.length;if(pairMode?Math.max(o.length,c.length)>lim:arr.length>lim)h+=`<button class="more" data-more="${esc(key)}">Ver mais ${arr.length-lim}</button>`;return h}
+ const pairMode=o.length&&c.length;if(pairMode?Math.max(o.length,c.length)>lim:arr.length>lim)h+=`<button class="more" data-more="${esc(encodeURIComponent(key))}">Ver mais ${arr.length-lim}</button>`;return h}
 function home(){const fams=FAM.map(f=>{const ss=subsOf(f);const any=IT.find(i=>i.f===f);return `<button class="fam" data-f="${esc(f)}">${svg(ico(any))}<span><b>${esc(f)}</b><small>${esc((DESCF[f]||ss).slice(0,4).join(' · '))}${(DESCF[f]||ss).length>4?' …':''}</small></span></button>`}).join('');
  return `<div class="fams">${fams}</div>
   <div class="msgbox"><div><h2>Não queres procurar? Escreve-me a lista.</h2><p>Escreve os artigos que precisas, como falarias comigo. Não precisas de escolher no catálogo.</p><p class="foto">Não sabes o modelo? <a href="https://wa.me/351928125707?text=Ol%C3%A1%20Jo%C3%A3o%2C%20envio%20a%20foto%20do%20que%20preciso." target="_blank" rel="noopener">Manda-me uma foto pelo WhatsApp</a>.</p><textarea id="homeTxt" placeholder="Ex.: 2 caixas de papel A4, 1 toner para a Brother HL-L2350, rolos para o multibanco">${esc(S.texto)}</textarea></div><button class="big" id="homeSend">Pedir orçamento</button></div>`}
@@ -683,7 +683,7 @@ let qt0;$('#q').addEventListener('input',e=>{clearTimeout(qt0);qt0=setTimeout(()
 $('#cat').addEventListener('click',e=>{
  const f=e.target.closest('.fam');if(f){goCat(f.dataset.f,null,'');topoCats();return}
  const s=e.target.closest('[data-s]');if(s){goCat(fam,s.dataset.s||null,q);return}
- const m=e.target.closest('[data-more]');if(m){show[m.dataset.more]=(show[m.dataset.more]||24)+48;ate=m.dataset.more;const y=scrollY;renderCat();scrollTo(0,y);return}
+ const m=e.target.closest('[data-more]');if(m){const mk=decodeURIComponent(m.dataset.more);show[mk]=(show[mk]||24)+48;ate=mk;const y=scrollY;renderCat();scrollTo(0,y);return}
  const t=e.target.closest('[data-txt]');if(t){S.texto=(S.texto?S.texto+'\n':'')+t.dataset.txt;save()}
  if(e.target.closest('[data-pmsg]')){if(q&&!(S.texto||'').includes(q)){S.texto=(S.texto?S.texto+'\n':'')+q;save()}location.hash='#pedido';setTimeout(()=>{const t=document.querySelector('#pedidoBox textarea[name=texto]');if(t){t.focus();t.setSelectionRange(t.value.length,t.value.length);t.scrollIntoView({block:'center'})}},80);return}
  if(e.target.id==='homeSend'){S.texto=$('#homeTxt').value;save();location.hash='#pedido';return}
